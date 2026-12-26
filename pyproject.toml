@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools==81.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "compkv"
+version = "1.0.0"
+description = "Compensation-aware KV selection for long-context decoding"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = {file = "LICENSE"}
+dependencies = ["torch==2.11.0", "triton==3.6.0", "transformers==5.10.2", "accelerate==1.13.0", "numpy==2.4.4", "ninja==1.13.2", "psutil==7.2.2", "PyYAML==6.0.3"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["kv_decode*", "benchmarks*"]
+
+[tool.setuptools.package-data]
+"kv_decode.compkv" = ["*.cpp", "*.cu", "vendor/LICENSE", "vendor/LICENSE.quest", "vendor/include/flashinfer/*.cuh",
+                     "vendor/include/decode/*.cuh"]
+"kv_decode.compkv_offload" = ["*.cpp"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
